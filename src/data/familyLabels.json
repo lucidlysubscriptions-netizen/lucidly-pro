@@ -1,0 +1,11 @@
+{
+  "syusd": "syUSD",
+  "sybtc": "syBTC",
+  "dnhl-susde-loop": "DNHL: sUSDe leveraged loop",
+  "btc-carry": "BTC carry",
+  "eth-carry": "ETH USD carry",
+  "hypercore": "HyperCore / HyperEVM strategy",
+  "aero-lp-mm": "Aerodrome LP market-making",
+  "elsa-earn": "Elsa Earn USDC",
+  "monad-usdc-lp": "Monad USDC LP"
+}

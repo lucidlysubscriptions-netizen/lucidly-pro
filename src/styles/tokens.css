@@ -1,0 +1,32 @@
+:root {
+  /* Light lavender theme, matched to lucidly.finance */
+  --bg: #f4f0ff;
+  --panel: #ffffff;
+  --panel2: #f3f3f6;
+  --line: #ebe9f1;
+  --line2: #dcdae4;
+  --txt: #0e0e14;
+  --muted: #5a5a6b;
+  --muted2: #8a8a99;
+  --accent: #7f56d9;
+  --accent2: #7b61ff;
+  --accent-deep: #4d38c9;
+  --green: #2c8e5e;
+  --amber: #b7791f;
+  --red: #dc2626;
+
+  /* derived tints (light theme needs explicit hover/active fills) */
+  --hover: #f6f4ff;
+  --active: #ede7ff;
+  --on-accent: #ffffff;
+  --scrim: rgba(20, 14, 40, 0.35);
+
+  /* neutral surfaces: purple is an accent, not a background */
+  --inset: #f7f7f9;
+  --chip: #f0f0f3;
+  --accent-tint: #efe9fe;
+  --green-tint: #e8f3ec;
+
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}

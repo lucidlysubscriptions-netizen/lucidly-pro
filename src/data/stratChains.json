@@ -1,0 +1,30 @@
+[
+  {
+    "id": "ethereum",
+    "name": "Ethereum"
+  },
+  {
+    "id": "base",
+    "name": "Base"
+  },
+  {
+    "id": "arbitrum",
+    "name": "Arbitrum"
+  },
+  {
+    "id": "katana",
+    "name": "Katana"
+  },
+  {
+    "id": "plasma",
+    "name": "Plasma"
+  },
+  {
+    "id": "monad",
+    "name": "Monad"
+  },
+  {
+    "id": "hyperevm",
+    "name": "HyperEVM"
+  }
+]

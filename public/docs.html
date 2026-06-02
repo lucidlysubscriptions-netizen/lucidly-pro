@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Lucidly Pro — Documentation</title>
+<style>
+  :root{--bg:#0a0e17;--panel:#121826;--panel2:#0e131f;--line:#1f2937;--line2:#2a3445;--txt:#e6edf3;--muted:#8b98a9;--muted2:#5b6678;--accent:#5b9dff;--accent2:#7c5bff;--green:#34d399;--amber:#fbbf24;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:14.5px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
+  .side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;background:var(--panel2);border-right:1px solid var(--line);padding:18px 14px}
+  .brand{display:flex;align-items:center;gap:10px;padding:6px 8px 14px}
+  .brand .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#fff}
+  .brand b{font-size:15px} .brand span{display:block;color:var(--muted);font-size:11px;margin-top:-2px}
+  .search{width:100%;background:var(--panel2);border:1px solid var(--line2);color:var(--txt);border-radius:9px;padding:8px 11px;font-size:13px;margin:6px 0 12px}
+  .navgrp{margin:14px 0 4px;color:var(--muted2);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:0 8px}
+  .side nav button{all:unset;display:block;width:100%;cursor:pointer;color:var(--muted);padding:8px 10px;border-radius:8px;font-size:13.5px;margin-bottom:1px}
+  .side nav button:hover{background:#0f1626;color:var(--txt)}
+  .side nav button.active{background:#15203a;color:#fff;font-weight:600}
+  .side nav button.hidden{display:none}
+  .side nav button .n{display:inline-block;width:18px;color:var(--muted2);font-size:11px}
+  .main{min-width:0}
+  .content{max-width:880px;padding:34px 40px 60px}
+  .page{display:none} .page.active{display:block;animation:fade .18s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  h1{font-size:30px;letter-spacing:-.5px;margin:0 0 6px}
+  .lede{color:var(--muted);font-size:16px;margin:0 0 10px}
+  h2{font-size:21px;margin:30px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+  .page h2:first-of-type{border-top:none;padding-top:0;margin-top:18px}
+  h3{font-size:16px;margin:22px 0 8px}
+  p,li{color:#d7dee7} code{font-family:var(--mono);font-size:.88em;background:#0c1322;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:#c8d6e8}
+  pre{position:relative;background:#070b13;border:1px solid var(--line);border-radius:11px;padding:14px 16px;overflow:auto;margin:12px 0}
+  pre code{background:none;border:none;padding:0;color:#9fb3c8;font-size:13px;line-height:1.7}
+  .copy{position:absolute;top:8px;right:8px;cursor:pointer;color:var(--muted);font-size:11px;border:1px solid var(--line2);border-radius:6px;padding:2px 8px;background:#0c1322}
+  .copy:hover{color:var(--txt)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+  .note{border-left:3px solid var(--accent);background:#0d1626;border-radius:0 9px 9px 0;padding:10px 14px;margin:14px 0;color:var(--muted)}
+  .note.warn{border-left-color:var(--amber)} .note b{color:var(--txt)}
+  .pill{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+  .muted{color:var(--muted)} .small{font-size:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+  .dcard{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px}
+  .dcard h3{margin:0 0 6px}
+  @media(max-width:860px){.wrap{grid-template-columns:1fr}.side{position:static;height:auto}.grid2,.cards{grid-template-columns:1fr}}
+  .dlbtn{display:inline-block;background:var(--accent);color:#06122b;font-weight:700;padding:10px 16px;border-radius:9px}
+  .dlbtn:hover{filter:brightness(1.07);text-decoration:none}
+  .pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;border-top:1px solid var(--line);padding-top:18px}
+  .pager button{all:unset;cursor:pointer;border:1px solid var(--line2);border-radius:10px;padding:10px 14px;color:var(--txt);font-size:13px;max-width:48%}
+  .pager button:hover{background:#101a2e} .pager button .k{display:block;color:var(--muted2);font-size:11px}
+  .pager button.hide{visibility:hidden}
+  .toplinks{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <div class="brand"><div class="logo">L</div><div><b>Lucidly Pro</b><span>documentation</span></div></div>
+    <input class="search" id="search" placeholder="Filter pages…" autocomplete="off"/>
+    <nav id="nav">
+      <div class="navgrp">Get started</div>
+      <button data-page="intro"><span class="n">1</span>Introduction</button>
+      <button data-page="quickstart"><span class="n">2</span>Quickstart</button>
+      <button data-page="concepts"><span class="n">3</span>Concepts</button>
+      <div class="navgrp">Reference</div>
+      <button data-page="cli"><span class="n">4</span>CLI</button>
+      <button data-page="sdk"><span class="n">5</span>SDK</button>
+      <button data-page="embed"><span class="n">6</span>Connect to your agent</button>
+      <div class="navgrp">Learn by doing</div>
+      <button data-page="guides"><span class="n">7</span>Guides</button>
+      <button data-page="demos"><span class="n">8</span>Demos</button>
+      <button data-page="ui"><span class="n">9</span>UI</button>
+    </nav>
+  </aside>
+  <main class="main"><div class="content">
+
+    <!-- 1 · INTRODUCTION -->
+    <section class="page" id="page-intro">
+      <h1>Lucidly Pro</h1>
+      <p class="lede">An institutional-grade vault execution engine for EVM — operate the same Boring Vault from a UI, an SDK, a CLI, or a natural-language prompt, with identical safety guarantees underneath.</p>
+      <p>Lucidly Pro is the control surface over Lucidly's on-chain engine (the Se7en-Seas <b>Boring Vault</b> architecture): a minimal asset-holding vault, Merkle-gated strategy execution, an exchange-rate accountant, a multi-asset teller, and queued redemptions. Every operation routes through <code>@lucidly/sdk</code>, so a UI click, a CLI command, an SDK call, and a prompt sentence are the same action with the same checks.</p>
+      <div class="toplinks"><a href="#quickstart">Quickstart →</a><a href="#embed">Connect to your agent →</a><a href="#cli">CLI →</a><a href="#sdk">SDK →</a></div>
+      <div class="note"><b>Supported chains:</b> Ethereum (1), Base (8453), Arbitrum (42161), and Base Sepolia (84532) for rehearsals.</div>
+      <h2>Four surfaces, one engine</h2>
+      <p>The same operation is available four ways (five with the MCP connector), and all of them go through the SDK and the shared safety layer (preflight, the leaf-existence guard, slippage guards):</p>
+      <table><thead><tr><th>Surface</th><th>Use it for</th><th>Example</th></tr></thead><tbody>
+        <tr><td><b>UI</b></td><td>Visual ops, demos, monitoring</td><td>Deploy wizard, strategy tree, queue console</td></tr>
+        <tr><td><b>CLI</b> <span class="pill">@lucidly/cli</span></td><td>Scripting, CI, operators</td><td><code>lucidly-cli aave supply USDC 1000</code></td></tr>
+        <tr><td><b>SDK</b> <span class="pill">@lucidly/sdk</span></td><td>Apps, bots, backends</td><td><code>client.strategy.aave.supply(...)</code></td></tr>
+        <tr><td><b>Prompt / MCP</b> <span class="pill">@lucidly/mcp</span></td><td>Single-sentence ops, agents</td><td><code>agent "supply 1000 USDC into Aave"</code></td></tr>
+      </tbody></table>
+    </section>
+
+    <!-- 2 · QUICKSTART -->
+    <section class="page" id="page-quickstart">
+      <h1>Quickstart</h1>
+      <p class="lede">From <code>npm install</code> to a live read in under a minute.</p>
+      <h2>Install</h2>
+      <pre><code># the CLI (provides `lucidly-cli` globally)
+npm install -g @lucidly/cli
+
+# or use the SDK directly in your project
+npm install @lucidly/sdk</code></pre>
+      <p>Published packages: <a href="https://www.npmjs.com/package/@lucidly/sdk" target="_blank"><code>@lucidly/sdk</code></a> · <a href="https://www.npmjs.com/package/@lucidly/cli" target="_blank"><code>@lucidly/cli</code></a> · <a href="https://www.npmjs.com/package/@lucidly/mcp" target="_blank"><code>@lucidly/mcp</code></a>. Requires Node ≥ 18.</p>
+      <h2>Configure</h2>
+      <pre><code>mkdir -p ~/.config/lucidly &amp;&amp; cat &gt; ~/.config/lucidly/config.json &lt;&lt;'EOF'
+{ "rpc_url": "https://mainnet.base.org", "chain": "base" }
+EOF
+export LUCIDLY_PK=0xYOURKEY   # signer; only needed for write commands</code></pre>
+      <h2>First commands</h2>
+      <pre><code>lucidly-cli                                  # help
+lucidly-cli vault preflight params.json      # safe: no broadcast, no key needed
+lucidly-cli vault view                        # once a vault is active
+lucidly-cli monitor snapshot                  # read-only NAV/AUM/flows + alerts</code></pre>
+      <div class="note"><b>Config dir</b> is <code>~/.config/lucidly/</code> (override with <code>LUCIDLY_HOME</code>). The active vault, deployment addresses, and enabled-integration descriptor persist in <code>state.json</code>, so later commands rebuild the Merkle tree and proofs automatically.</div>
+      <h2>Develop locally (from source)</h2>
+      <p>If you're contributing to the SDK/CLI itself rather than just using it:</p>
+      <pre><code>git clone https://github.com/lucidlylabs/lucidly-skills.git &amp;&amp; cd lucidly-skills
+cd lucidly-sdk &amp;&amp; npm install &amp;&amp; npm run build &amp;&amp; npm link
+cd ../lucidly-cli &amp;&amp; npm link @lucidly/sdk &amp;&amp; npm run build &amp;&amp; npm link</code></pre>
+    </section>
+
+    <!-- 3 · CONCEPTS -->
+    <section class="page" id="page-concepts">
+      <h1>Concepts</h1>
+      <p class="lede">The engine, the safety model, and the vocabulary the rest of the docs use.</p>
+      <h2>The vault engine</h2>
+      <p>Each vault is a stack of audited contracts (pinned Boring Vault commit <code>0e23e7f</code>, solc 0.8.21):</p>
+      <table><thead><tr><th>Contract</th><th>Role</th></tr></thead><tbody>
+        <tr><td><code>RolesAuthority</code></td><td>solmate role registry; gates every privileged call</td></tr>
+        <tr><td><code>BoringVault</code></td><td>holds assets &amp; is the ERC20 share token (<b>not</b> ERC4626)</td></tr>
+        <tr><td><code>ManagerWithMerkleVerification</code></td><td>executes strategies that match the Merkle root</td></tr>
+        <tr><td><code>AccountantWithRateProviders</code></td><td>the NAV / exchange rate, with bounds &amp; fees</td></tr>
+        <tr><td><code>TellerWithMultiAssetSupport</code></td><td>deposits (mint) and <code>bulkWithdraw</code> (redeem)</td></tr>
+        <tr><td><code>AtomicQueue</code> + <code>LucidlyRedeemSolver</code></td><td>asynchronous, illiquid-safe redemptions</td></tr>
+        <tr><td><code>DecoderAndSanitizer</code></td><td>one allowed function per selector; constrains address args</td></tr>
+      </tbody></table>
+      <h2>Merkle-gated execution</h2>
+      <p>A strategist (or an agent acting for them) can only execute calls whose <b>leaf</b> is in the vault's manage root. A leaf is:</p>
+      <pre><code>leaf = keccak256(abi.encodePacked(
+  decoder, target, valueIsNonZero, selector, packedArgumentAddresses
+))</code></pre>
+      <p>The chain stores only the <b>root</b>; the SDK builds leaves and proofs off-chain and the Manager verifies the proof. The <b>DecoderAndSanitizer</b> for each selector returns the constrained address arguments — forcing recipients and <code>onBehalfOf</code> to the vault — so an approved call can never redirect funds. This is the property that makes single-prompt execution safe: the operator surface physically cannot express a call outside the root.</p>
+      <div class="note"><b>Auto-seeding.</b> Deploying with <code>syUsdSeedMode: "repointed"</code> (the default on mainnets) deploys the vault's own full syUSD decoder and seeds the regenerated syUSD baseline root, so a new vault is useful immediately — no "enable 8 things first."</div>
+      <h2>Roles &amp; delegation</h2>
+      <p>Least-privilege via <code>RolesAuthority</code>. Canonical role IDs:</p>
+      <table><thead><tr><th>ID</th><th>Role</th><th>Can</th></tr></thead><tbody>
+        <tr><td>1</td><td>MANAGER</td><td>call <code>vault.manage</code> (held by the Manager)</td></tr>
+        <tr><td>2 / 3</td><td>MINTER / BURNER</td><td>mint/burn shares (held by the Teller)</td></tr>
+        <tr><td>7</td><td>STRATEGIST</td><td>execute the manage root</td></tr>
+        <tr><td>8</td><td>OWNER</td><td>govern (handed to an owner address after finalize)</td></tr>
+        <tr><td>11</td><td>UPDATE_EXCHANGE_RATE</td><td>push NAV updates</td></tr>
+        <tr><td>12</td><td>SOLVER</td><td>bulk withdraw &amp; drive redemptions</td></tr>
+      </tbody></table>
+      <h2>NAV &amp; the accountant</h2>
+      <p>The Accountant holds the exchange rate (base-asset units per 1.0 share). Updates are bounded (e.g. ±0.5% per update) with a minimum delay; an out-of-bounds update trips a circuit-breaker <b>pause</b> rather than reverting. AUM = <code>totalSupply × rate / 10**decimals</code>.</p>
+      <h2>Queued redemptions</h2>
+      <p>When a vault holds illiquid positions (Pendle, locked LPs), the instant Teller withdrawal reverts for lack of free liquidity. The <b>AtomicQueue</b> (the same mechanism syUSD uses) lets a holder post a request — offer shares, want an asset, at a <b>limit price</b>, by a deadline — and a SOLVER unwinds positions and fulfills the batch atomically through <code>LucidlyRedeemSolver</code>: shares are burned through the Teller and each holder is paid at their request price, or the whole solve reverts.</p>
+      <h2>Preflight &amp; safety</h2>
+      <p><code>vault.preflight(params)</code> runs before any deploy (and on demand) and returns blocking <b>errors</b> vs advisory <b>warnings</b>: pinned-commit assertion, owner-is-contract (EIP-7702-aware; EOA ownership is allowed with a warning), un-finalized ownership, strategist==owner, zero/wide rate bounds, zero anti-MEV share-lock, high fees. Mainnet swaps require <code>minOut</code> (a <code>MissingSlippageGuardError</code> otherwise). Finalize renounces the deployer's control to the owner address.</p>
+    </section>
+
+    <!-- 4 · CLI -->
+    <section class="page" id="page-cli">
+      <h1>CLI — <code>@lucidly/cli</code></h1>
+      <p class="lede">The operator surface. Write commands need <code>LUCIDLY_PK</code>; reads don't.</p>
+      <p>Install &amp; configure per the <a href="#quickstart">Quickstart</a>. Amounts for <code>aave</code>/<code>teller deposit</code> are human units scaled by the asset's decimals.</p>
+      <h2>Command reference</h2>
+      <table><thead><tr><th>Command</th><th>Does</th></tr></thead><tbody>
+        <tr><td><code>config show</code></td><td>print config + persisted state</td></tr>
+        <tr><td><code>vault preflight &lt;params.json&gt;</code></td><td>pre-mainnet safety check (no broadcast)</td></tr>
+        <tr><td><code>vault deploy &lt;params.json&gt;</code></td><td>deploy the full stack; saves it active</td></tr>
+        <tr><td><code>vault set &lt;address&gt;</code></td><td>select an active vault</td></tr>
+        <tr><td><code>vault finalize &lt;ownerAddress&gt;</code></td><td>hand ownership to an owner address (irreversible)</td></tr>
+        <tr><td><code>vault view</code></td><td>name/symbol/decimals/supply/rate/AUM</td></tr>
+        <tr><td><code>accountant view</code> · <code>set-rate &lt;rate&gt;</code></td><td>read / push the exchange rate</td></tr>
+        <tr><td><code>integration enable &lt;PROTOCOL…&gt; [--assets USDC,WETH]</code></td><td>deploy decoder, build leaves, set root</td></tr>
+        <tr><td><code>delegate grant &lt;addr&gt; [--role STRATEGIST]</code></td><td>grant a role</td></tr>
+        <tr><td><code>roots show [--strategist &lt;addr&gt;]</code></td><td>read the on-chain manage root</td></tr>
+        <tr><td><code>teller deposit &lt;asset&gt; &lt;amount&gt; [--min-mint n]</code></td><td>public deposit (mint shares)</td></tr>
+        <tr><td><code>teller withdraw &lt;asset&gt; &lt;shares&gt;</code></td><td>instant redemption (solver path)</td></tr>
+        <tr><td><code>queue deploy [--operator] [--owner]</code></td><td>AtomicQueue + redeem solver, wired</td></tr>
+        <tr><td><code>queue request &lt;want&gt; &lt;shares&gt; --price &lt;p&gt; [--deadline s]</code></td><td>post a redemption request</td></tr>
+        <tr><td><code>queue solve &lt;want&gt; &lt;user…&gt; [--min-out] [--max-assets]</code></td><td>SOLVER fulfills a batch atomically</td></tr>
+        <tr><td><code>queue status &lt;user&gt; &lt;want&gt;</code></td><td>show a request + validity</td></tr>
+        <tr><td><code>monitor snapshot [--from &lt;block&gt;]</code></td><td>NAV/AUM/flows + alerts (read-only)</td></tr>
+        <tr><td><code>monitor dashboard [--out file.html]</code></td><td>render a self-contained HTML dashboard</td></tr>
+        <tr><td><code>aave supply|withdraw &lt;asset&gt; &lt;amount&gt;</code></td><td>leaf-verified Aave strategy (one tx)</td></tr>
+        <tr><td><code>agent "&lt;prompt&gt;"</code></td><td>single-prompt path with the leaf guard</td></tr>
+      </tbody></table>
+    </section>
+
+    <!-- 5 · SDK -->
+    <section class="page" id="page-sdk">
+      <h1>SDK — <code>@lucidly/sdk</code></h1>
+      <p class="lede">A viem-based client. Reads work without a signer; writes return <code>{ hash, wait() }</code>.</p>
+      <h2>Getting started</h2>
+      <pre><code>import { LucidlyClient } from "@lucidly/sdk";
+import { privateKeyToAccount } from "viem/accounts";
+
+const client = new LucidlyClient({
+  chain: "base",                       // or 1 | 8453 | 42161 | 84532
+  rpcUrl: process.env.RPC_URL,
+  signer: privateKeyToAccount(process.env.LUCIDLY_PK), // omit for read-only
+});</code></pre>
+      <h2><code>client.vault</code></h2>
+      <pre><code>await client.vault.preflight(params);          // PreflightReport { ok, errors[], warnings[] }
+const d = await client.vault.deploy(params);    // deploys + wires + seeds baseline root
+await client.vault.finalize(ownerAddress);      // grant OWNER, renounce, transfer RA to the owner address
+await client.vault.view();                      // { name, symbol, decimals, totalSupply, rate }
+await client.vault.aum();                        // totalSupply * rate / 10**decimals</code></pre>
+      <p>Key <code>DeployParams</code>: <code>name, symbol, baseAsset, allowedDepositAssets, initialRate, exchangeRateBounds {upperBps,lowerBps,minUpdateDelay}, shareLockSeconds, owner, strategist, rateUpdater, solver, finalizeOwnership, syUsdSeedMode</code> (<code>"repointed"</code> | <code>"verbatim"</code> | <code>"none"</code>).</p>
+      <h2><code>accountant</code> &amp; <code>teller</code></h2>
+      <pre><code>await client.accountant.getRate();              // current NAV (bigint)
+await (await client.accountant.updateRate(1_003_000n)).wait();
+
+await (await client.teller.deposit("USDC", 1_000_000_000n, { minMint: 1n })).wait();
+await (await client.teller.withdraw("USDC", shares)).wait();   // instant (needs free liquidity)</code></pre>
+      <h2><code>roles</code> &amp; <code>integrations</code></h2>
+      <pre><code>await (await client.roles.grant(addr, "STRATEGIST")).wait();
+await client.roles.hasRole(addr, "OWNER");
+await client.roles.getManageRoot(strategist);
+
+// deploy the decoder, build leaves, set the new root
+await client.integrations.enable(["AaveV3"], { assets: ["USDC"] }, vault);</code></pre>
+      <h2><code>client.strategy</code></h2>
+      <pre><code>// the safety property: hasLeaf() is checked before any tx is built
+client.strategy.hasLeaf(vault, { protocol:"AaveV3", action:"supply", asset:"USDC" });
+await (await client.strategy.aave.supply(vault, { asset:"USDC", amount })).wait();
+await (await client.strategy.aave.withdraw(vault, { asset:"USDC", amount })).wait();
+await (await client.strategy.swap(vault, { from:"USDC", to:"WETH", amount, minOut })).wait();</code></pre>
+      <div class="note warn"><b>Mainnet swaps require <code>minOut</code></b> (or explicit <code>allowZeroMinOut</code>) — otherwise <code>MissingSlippageGuardError</code>.</div>
+      <h2><code>client.queue</code></h2>
+      <pre><code>const { queue, solver } = await client.queue.deployQueue({ operator, owner });
+await (await client.queue.request({ want:"USDC", amount: shares, price: 999_000n, deadline })).wait();
+await client.queue.getRequest(user, "USDC");        // { deadline, atomicPrice, offerAmount, inSolve }
+await client.queue.isRequestValid(user, "USDC");
+await (await client.queue.solve({ want:"USDC", users:[user], minAssetsOut, maxAssets })).wait();</code></pre>
+      <p><code>price</code> is the holder's limit (want base units per 1.0 whole share) — protection from a bad fill.</p>
+      <h2><code>client.monitor</code> (read-only)</h2>
+      <pre><code>const snap = await client.monitor.snapshot();      // NAV/AUM/supply + pause/fee/bounds state
+const flows = await client.monitor.flows({ fromBlock });   // deposits/withdrawals/queue
+const alerts = client.monitor.checkAlerts(snap, prev, { maxRateMoveBps: 100 });
+
+import { renderDashboard } from "@lucidly/sdk";
+fs.writeFileSync("dash.html", renderDashboard(snap, flows, alerts));</code></pre>
+      <h2><code>LucidlyAgent</code></h2>
+      <pre><code>import { LucidlyAgent } from "@lucidly/sdk";
+const agent = new LucidlyAgent(client);
+const res = await agent.handle("supply 1000 USDC into Aave", { vault });
+// res.ok === false &amp; res.message explains the remedy if no matching leaf exists</code></pre>
+      <p>The agent parses a prompt to a structured intent and routes it through the same guarded SDK calls — it cannot execute anything outside the vault's root.</p>
+    </section>
+
+    <!-- 6 · CONNECT TO YOUR AGENT -->
+    <section class="page" id="page-embed">
+      <h1>Connect Lucidly to your agent</h1>
+      <p class="lede">Bring the same deployment + strategy-execution environment into your preferred agent as a connector.</p>
+      <p>Lucidly is surface-agnostic. The engine and its safety layer (Merkle-leaf guard, preflight, slippage guards) live in <code>@lucidly/sdk</code>; every surface is a thin client over it. So you can drop Lucidly into whatever agent you use and get the <b>identical</b> guarded execution and deploy environment:</p>
+      <table><thead><tr><th>Way to embed</th><th>Best for</th><th>What the agent gets</th></tr></thead><tbody>
+        <tr><td><b>MCP server</b> <span class="pill">@lucidly/mcp</span></td><td>Claude, Cursor, Codex, OpenCode, Continue…</td><td>15 typed tools (deploy, strategy, queue, monitor, agent) over stdio</td></tr>
+        <tr><td><b>Claude plugin / skill</b></td><td>Claude Code &amp; Cowork</td><td>the <code>lucidly</code> skill + the bundled MCP connector</td></tr>
+        <tr><td><b>CLI as a tool</b></td><td>any agent with shell access</td><td><code>lucidly-cli …</code> commands</td></tr>
+        <tr><td><b>SDK import</b></td><td>custom agents / backends</td><td><code>import { LucidlyClient } from "@lucidly/sdk"</code></td></tr>
+      </tbody></table>
+      <div class="note"><b>Same guarantees everywhere.</b> Reads work without a key; writes require a signer and are checked against the vault's on-chain Merkle root + preflight before any transaction is built. An embedded agent cannot execute a call outside the whitelist.</div>
+
+      <h2>MCP server (<code>@lucidly/mcp</code>)</h2>
+      <p>A Model Context Protocol server that exposes Lucidly as tools any MCP-capable agent can call. <b>No install required</b> — every MCP client config below uses <code>npx -y @lucidly/mcp</code>, which fetches the latest published version on demand. Reads need no key; writes require <code>LUCIDLY_PK</code>.</p>
+      <pre><code># run it standalone (lists tools over stdio)
+npx -y @lucidly/mcp
+
+# or install globally
+npm install -g @lucidly/mcp &amp;&amp; lucidly-mcp</code></pre>
+      <div class="grid2">
+        <div><p class="muted small"><b>Reads (no signer)</b></p><ul class="small">
+          <li><code>lucidly_vault_view</code> · <code>lucidly_aum</code> · <code>lucidly_accountant_rate</code></li>
+          <li><code>lucidly_monitor_snapshot</code> · <code>lucidly_monitor_flows</code></li>
+          <li><code>lucidly_strategy_has_leaf</code> · <code>lucidly_roles_has_role</code></li>
+          <li><code>lucidly_queue_get_request</code> · <code>lucidly_preflight</code></li>
+        </ul></div>
+        <div><p class="muted small"><b>Writes (require <code>LUCIDLY_PK</code>)</b></p><ul class="small">
+          <li><code>lucidly_vault_deploy</code> · <code>lucidly_vault_finalize</code></li>
+          <li><code>lucidly_strategy_aave_supply</code></li>
+          <li><code>lucidly_queue_request</code> · <code>lucidly_queue_solve</code></li>
+          <li><code>lucidly_agent</code> — returns a parse → guard → result reasoning trace</li>
+        </ul></div>
+      </div>
+      <table><thead><tr><th>Env</th><th>Notes</th></tr></thead><tbody>
+        <tr><td><code>RPC_URL</code></td><td>required — JSON-RPC endpoint</td></tr>
+        <tr><td><code>CHAIN</code></td><td><code>ethereum</code>|<code>base</code>|<code>arbitrum</code>|<code>baseSepolia</code> or id (default <code>base</code>)</td></tr>
+        <tr><td><code>LUCIDLY_PK</code></td><td>signer — required only for write tools</td></tr>
+        <tr><td><code>LUCIDLY_VAULT</code> / <code>LUCIDLY_DEPLOYMENT</code></td><td>active vault address / deployment-record JSON path</td></tr>
+      </tbody></table>
+
+      <h2>Connect from Claude / Cursor / Codex / OpenCode</h2>
+      <p>Every MCP client uses the same <code>command</code> + <code>args</code> + <code>env</code> shape. Omit <code>LUCIDLY_PK</code> for a read-only (monitoring) connection.</p>
+      <h3>Claude Desktop / Claude Code</h3>
+      <pre><code>{
+  "mcpServers": {
+    "lucidly": {
+      "command": "npx",
+      "args": ["-y", "@lucidly/mcp"],
+      "env": { "RPC_URL": "https://mainnet.base.org", "CHAIN": "base", "LUCIDLY_PK": "0xYOURKEY" }
+    }
+  }
+}</code></pre>
+      <h3>Cursor — <code>.cursor/mcp.json</code></h3>
+      <pre><code>{ "mcpServers": { "lucidly": { "command": "npx", "args": ["-y", "@lucidly/mcp"],
+  "env": { "RPC_URL": "https://mainnet.base.org", "CHAIN": "base" } } } }</code></pre>
+      <h3>OpenCode — <code>opencode.json</code></h3>
+      <pre><code>{ "mcp": { "lucidly": { "type": "local", "command": ["npx", "-y", "@lucidly/mcp"],
+  "environment": { "RPC_URL": "https://mainnet.base.org", "CHAIN": "base" } } } }</code></pre>
+      <p><b>Codex / Continue</b> and other MCP clients accept the same stdio command.</p>
+
+      <h2>Claude plugin (ships the connector)</h2>
+      <p>For Claude Code &amp; Cowork, install the <code>lucidly</code> plugin — it bundles the skill <b>and</b> the MCP connector, so one install gives Claude the knowledge and the 15 live tools.</p>
+      <p style="margin:14px 0"><a href="lucidly.plugin" download class="dlbtn">⬇ Download the Lucidly plugin (.plugin)</a> <span class="muted small">— then drag it into Cowork to install.</span></p>
+      <table><thead><tr><th>Path in the plugin</th><th>What it is</th></tr></thead><tbody>
+        <tr><td><code>skills/lucidly/SKILL.md</code></td><td>the skill (workflows + references)</td></tr>
+        <tr><td><code>.mcp.json</code></td><td>auto-registers the <code>lucidly</code> MCP server via <code>npx -y @lucidly/mcp</code> (zero-install, auto-updates)</td></tr>
+      </tbody></table>
+      <div class="note">Installs <b>read-only on Base</b> by default. To enable writes or switch chains, edit the <code>env</code> in the plugin's <code>.mcp.json</code> (add <code>LUCIDLY_PK</code>, change <code>RPC_URL</code>/<code>CHAIN</code>). For offline / pinned-version operation, <code>npm install -g @lucidly/mcp</code> and set <code>"command": "lucidly-mcp"</code> in <code>.mcp.json</code>.</div>
+
+      <h2>CLI &amp; SDK as agent tools</h2>
+      <pre><code>lucidly-cli monitor snapshot          # read-only, no key
+lucidly-cli agent "supply 1000 USDC into Aave"   # guarded single-prompt op</code></pre>
+      <pre><code>import { LucidlyClient, LucidlyAgent } from "@lucidly/sdk";
+const client = new LucidlyClient({ chain: "base", rpcUrl, signer });
+const res = await new LucidlyAgent(client).handle(userPrompt);  // parse → guard → execute</code></pre>
+    </section>
+
+    <!-- 7 · GUIDES -->
+    <section class="page" id="page-guides">
+      <h1>Guides</h1>
+      <p class="lede">Step-by-step how-tos with copy-paste commands.</p>
+      <h2>Deploy to an owner address</h2>
+      <p>Use the env-driven runner (preflight → deploy → wire queue → finalize → verify). Rehearse on Base Sepolia first.</p>
+      <pre><code>cd lucidly-sdk &amp;&amp; npm run build
+RPC_URL=https://sepolia.base.org LUCIDLY_PK=0xYOURKEY \
+  PARAMS=../lucidly-deploy/config/live-vault.sdk.json \
+  OWNER_ADDRESS=0xYourOwner SEED_MODE=none DRY_RUN=1 \
+  node scripts/deploy-live.mjs            # preflight only; drop DRY_RUN to broadcast</code></pre>
+      <p>On mainnet, drop <code>SEED_MODE</code> (defaults to <code>repointed</code>) and point <code>OWNER_ADDRESS</code> at the address that should own the vault (typically the Lucidly Treasury, or your own governance address). Full runbook: <code>lucidly-deploy/GOLIVE.md</code>.</p>
+      <h2>Enable &amp; run a strategy</h2>
+      <pre><code>lucidly-cli integration enable AaveV3 --assets USDC   # deploy decoder, set root
+lucidly-cli roots show                                # confirm the on-chain root
+lucidly-cli aave supply USDC 1000                     # leaf-verified, one tx</code></pre>
+      <p>If you skip <code>enable</code>, the strategy is blocked by the leaf-existence guard with the exact remedy — by design.</p>
+      <h2>Queued redemption</h2>
+      <pre><code>lucidly-cli queue deploy                                       # once per vault
+# holder (their key): offer shares for USDC at a limit price
+lucidly-cli queue request USDC 100 --price 0.999 --deadline 3600
+lucidly-cli queue status 0xHolder USDC                         # valid? read-only
+# operator/SOLVER (after any share-lock clears): fulfill atomically
+lucidly-cli queue solve USDC 0xHolder --min-out 0.99</code></pre>
+      <h2>Monitoring &amp; dashboard</h2>
+      <pre><code>lucidly-cli monitor snapshot --from &lt;deployBlock&gt;    # JSON: snapshot + flows + alerts
+lucidly-cli monitor dashboard --out dash.html         # self-contained HTML</code></pre>
+      <h2>Single-prompt ops</h2>
+      <pre><code>lucidly-cli agent "deploy a USDC vault on Base called Treasury"
+lucidly-cli agent "supply 1000 USDC into Aave"   # BLOCKED until you enable AaveV3
+lucidly-cli agent "how do holders redeem?"</code></pre>
+      <p>Every prompt is parsed → guarded (leaf/preflight) → simulated → executed. Blocked actions explain why.</p>
+    </section>
+
+    <!-- 8 · DEMOS -->
+    <section class="page" id="page-demos">
+      <h1>Demos</h1>
+      <p class="lede">Runnable and interactive artifacts that show the stack working end-to-end.</p>
+      <div class="cards">
+        <div class="dcard"><h3>Interactive Pro UI</h3><p class="small muted">A self-contained app — deploy wizard, strategy tree, queue console, monitor, and the ⌘K prompt console. Reads everything live from chain (no mock data).</p><p><a class="dlbtn" href="index.html" target="_blank">Open the UI →</a></p></div>
+        <div class="dcard"><h3>Monitoring dashboard</h3><p class="small muted">The <code>renderDashboard()</code> output: KPI cards, health badges, alerts, and a flows chart in one self-contained HTML file.</p><p><a class="dlbtn" href="lucidly-dashboard-sample.html" target="_blank">Open the dashboard →</a></p></div>
+        <div class="dcard"><h3>Install the plugin</h3><p class="small muted">The packaged plugin — skill + bundled MCP connector, auto-registered on install.</p><p><a class="dlbtn" href="lucidly.plugin" download>⬇ Download .plugin</a></p></div>
+        <div class="dcard"><h3>On-chain validations</h3><p class="small muted">Fork demos that prove deploy, strategy, queue, monitoring and go-live end-to-end.</p><p class="small">See the commands below.</p></div>
+      </div>
+      <h2>On-chain validation demos (Base fork)</h2>
+      <p>Each script boots an anvil fork of Base and exercises a real flow against the audited engine:</p>
+      <pre><code>cd lucidly-sdk &amp;&amp; npm run build
+BASE_RPC_URL=https://mainnet.base.org bash scripts/run-fork-tests.sh
+#  ├─ deploy + deposit/withdraw round-trip
+#  ├─ strategy round-trips (Aave supply/withdraw, Uniswap swap)
+#  ├─ syUSD baseline seeding (verbatim + repointed)
+#  ├─ pre-mainnet safety guards
+#  ├─ AtomicQueue queued-redemption round trip      (scripts/queue-fork.mjs)
+#  ├─ monitoring snapshot/flows/alerts + dashboard  (scripts/monitor-fork.mjs)
+#  ├─ evaluations.json capability suite (10/10)
+#  ├─ go-live dry run (finalize to an owner address)
+#  └─ live deploy runner rehearsal                  (scripts/deploy-live.mjs)</code></pre>
+      <p>The MCP connector ships with stdio smoke tests too: <code>node scripts/smoke.mjs</code> (lists the 15 tools) and <code>node scripts/agent-smoke.mjs</code> (shows the agent reasoning trace).</p>
+    </section>
+
+    <!-- 9 · UI -->
+    <section class="page" id="page-ui">
+      <h1>Using the Pro UI</h1>
+      <p class="lede">The visual surface — live, read-only by default, no mock data.</p>
+      <p>The UI (<code>index.html</code>) reads everything live from chain via read-only RPC. Modules:</p>
+      <ul>
+        <li><b>Overview</b> — live KPIs (NAV, AUM, supply, free liquidity), health badges, alerts derived from state, on-chain activity.</li>
+        <li><b>Deploy</b> — a command generator: fill params → get the exact <code>deploy-live.mjs</code> + CLI commands (the UI never holds your key).</li>
+        <li><b>Strategies</b> — the live manage root with the leaf model; enable-protocol commands.</li>
+        <li><b>Queue</b> — live queue/solver status + a live holder-request lookup; request/solve commands.</li>
+        <li><b>Monitor</b> — live KPIs, pause badges, alerts, and an events flow chart.</li>
+        <li><b>⌘K prompt console</b> — read queries run live; actions are guarded against the real root and surfaced as exact commands.</li>
+      </ul>
+      <div class="note">Open it in a browser. If a public RPC blocks browser CORS, paste a provider RPC in the banner — the UI never falls back to fake data.</div>
+      <p style="margin-top:14px"><a class="dlbtn" href="index.html" target="_blank">Open the Pro UI →</a></p>
+    </section>
+
+    <div class="pager" id="pager"></div>
+  </div></main>
+</div>
+<script>
+  const PAGES = ["intro","quickstart","concepts","cli","sdk","embed","guides","demos","ui"];
+  const LABELS = { intro:"Introduction", quickstart:"Quickstart", concepts:"Concepts", cli:"CLI", sdk:"SDK", embed:"Connect to your agent", guides:"Guides", demos:"Demos", ui:"UI" };
+  const navBtns = [...document.querySelectorAll("#nav button")];
+  function showPage(id, push=true){
+    if(!PAGES.includes(id)) id = "intro";
+    document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active", p.id==="page-"+id));
+    navBtns.forEach(b=>b.classList.toggle("active", b.dataset.page===id));
+    if(push) history.replaceState(null,"","#"+id);
+    document.querySelector(".main").scrollTo({top:0});
+    window.scrollTo({top:0});
+    renderPager(id);
+  }
+  function renderPager(id){
+    const i = PAGES.indexOf(id); const pager = document.getElementById("pager");
+    const prev = i>0?PAGES[i-1]:null, next = i<PAGES.length-1?PAGES[i+1]:null;
+    pager.innerHTML =
+      (prev?`<button onclick="showPage('${prev}')"><span class="k">← Previous</span>${LABELS[prev]}</button>`:`<button class="hide"></button>`)+
+      (next?`<button style="text-align:right" onclick="showPage('${next}')"><span class="k">Next →</span>${LABELS[next]}</button>`:`<button class="hide"></button>`);
+  }
+  navBtns.forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+  // in-page anchor links (e.g. #quickstart, #embed) switch pages
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
+    const id=a.getAttribute("href").slice(1); if(PAGES.includes(id)){ e.preventDefault(); showPage(id); }
+  }));
+  // search filters the page list
+  document.getElementById("search").addEventListener("input",e=>{
+    const q=e.target.value.toLowerCase();
+    navBtns.forEach(b=>b.classList.toggle("hidden", !LABELS[b.dataset.page].toLowerCase().includes(q)));
+  });
+  // copy buttons
+  document.querySelectorAll("pre").forEach(pre=>{
+    const b=document.createElement("span"); b.className="copy"; b.textContent="copy";
+    b.onclick=()=>{navigator.clipboard.writeText(pre.querySelector("code").innerText).then(()=>{b.textContent="copied";setTimeout(()=>b.textContent="copy",1200);});};
+    pre.appendChild(b);
+  });
+  showPage((location.hash||"#intro").slice(1), false);
+</script>
+</body>
+</html>
